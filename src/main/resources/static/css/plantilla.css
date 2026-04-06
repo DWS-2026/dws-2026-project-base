@@ -1,0 +1,250 @@
+:root {
+    /* Colors vars */
+    --bg: #202020;
+    --overlay-bg: #2A2A2A;
+    --item-bg: #313131;
+    --item-disabled: #3A3A3A;
+    --text: #ebebeb;
+    --green: #249926;
+    --yellow: #d4a01c;
+    --red: #d12e2e;
+    --green-dark: #1E8220;
+    --red-dark: #B22727;
+    --yellow-dark: #B48817;
+    --favourite: rgb(255, 142, 160);
+}
+
+#productImages > .carousel-inner {
+    height: 30vh;
+}
+.text-white {
+    color: var(--text) !important;
+}
+.text-bg-primary {
+    background-color: var(--green) !important;
+}
+.bg-dark {
+    background-color: var(--bg) !important;
+}
+.bg-body {
+    background-color: var(--overlay-bg) !important;
+}
+.bg-body-secondary {
+    background-color: var(--item-bg) !important;
+}
+.bg-body-tertiary {
+    background-color: var(--item-disabled) !important;
+}
+.bg-success {
+    background-color: var(--green) !important;
+}
+.btn-outline-success,
+.btn-outline-primary {
+    --bs-btn-color: var(--green);
+    --bs-btn-border-color: var(--green);
+    --bs-btn-hover-bg: var(--green-dark);
+    --bs-btn-hover-color: var(--text);
+    --bs-btn-hover-border-color: var(--green-dark);
+    --bs-btn-active-bg: var(--green);
+    --bs-btn-active-color: var(--text);
+    --bs-btn-active-border-color: var(--green-dark);
+}
+.btn-primary {
+    --bs-btn-bg: var(--green) !important;
+    --bs-btn-border-color: var(--green) !important;
+    --bs-btn-hover-bg: var(--green-dark) !important;
+    --bs-btn-hover-border-color: var(--green-dark) !important;
+    --bs-btn-active-bg: var(--green-dark) !important;
+    
+    background-color: var(--green) !important;
+    border-color: var(--green) !important;
+    color: var(--text) !important;
+}
+.btn-secondary {
+    --bs-btn-bg: var(--item-bg);
+    --bs-btn-border-color: var(--item-bg);
+    --bs-btn-hover-bg: var(--bg);
+    --bs-btn-hover-border-color: var(--bg);
+}
+.btn-danger {
+    --bs-btn-bg: var(--red);
+    --bs-btn-border-color: var(--red);
+}
+.btn-favourite{
+    --bs-btn-bg: var(--favourite);
+    --bs-btn-border-color: var(--favourite);
+    --bs-btn-hover-bg: rgb(166, 121, 128);
+    --bs-btn-hover-border-color: rgb(166, 121, 128);
+}
+.text-primary {
+    color: var(--green) !important;
+}
+.alert-warning {
+    background-color: transparent;
+    border-color: var(--yellow);
+    color: var(--yellow);
+}
+.alert-info,
+.alert-primary,
+.alert-success {
+    background-color: transparent;
+    border-color: var(--green);
+    color: var(--green);
+}
+.form-control {
+    background-color: var(--item-disabled);
+    color: var(--text);
+    border-color: var(--item-disabled);
+}
+.form-control:focus {
+    background-color: var(--item-disabled);
+    border-color: var(--item-disabled);
+    color: var(--text);
+}
+
+::placeholder {
+    color: var(--text) !important;
+}
+
+/* Dynamic background */
+
+.bg-grid {
+
+    /* Dimension of the animation */
+    position: fixed;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    z-index: -1;
+
+    /* Background grid with fading effect */
+    background-image:
+            linear-gradient(var(--item-bg) 1px, transparent 1px),
+            linear-gradient(90deg, var(--item-bg) 1px, transparent 1px);
+    background-size: 50px 50px;
+    background-position: center center;
+
+    mask-image: radial-gradient(ellipse at center, black, transparent 80%);
+    -webkit-mask-image: radial-gradient(ellipse at center, black, transparent 80%);
+    animation: grid-move 20s linear infinite;
+    opacity: 0.6;
+}
+
+/* Animation */
+@keyframes grid-move {
+    0% {
+        transform: perspective(500px) rotateX(30deg) translateY(0);
+    }
+    100% {
+        transform: perspective(500px) rotateX(30deg) translateY(50px);
+    }
+}
+
+/* Top bar shadow */
+.navbar {
+    border: 1px solid var(--item-disabled) !important;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+}
+/* Hidden objects */
+.hidden {
+    display: none !important;
+}
+/* Top bar shadow */
+.navbar {
+    border: 1px solid var(--item-disabled) !important;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+}
+.nav-pills {
+    --bs-nav-pills-link-active-bg: var(--green);
+    --bs-nav-pills-link-active-color: var(--text);
+}
+
+/* Square label */
+.upload-label {
+    width: 100%;
+    height: 250px;
+    border: 2px dashed var(--item-disabled);
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background-color: rgba(0, 0, 0, 0.4);
+    color: var(--item-disabled);
+}
+
+.upload-label:hover {
+    background-color: rgba(0, 0, 0, 0.6);
+    border-color: var(--green); /* Color verde como tu botón de Log in */
+    transform: scale(1.01);
+}
+
+/* Plus icon in the label*/
+.upload-content i {
+    font-size: 3rem;
+    color: var(--item-disabled);
+}
+
+.upload-label:hover i {
+    color: var(--green);
+}
+/* Images */
+.preview-card {
+    position: relative;
+    height: 120px;
+}
+
+.preview-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid var(--item-bg);
+}
+
+/* X button on the images */
+.btn-remove {
+    position: absolute;
+    top: 0px;
+    right: 0px;
+    background: rgba(0, 0, 0, 0.5);
+    color: var(--red);
+    border: none;
+    border-radius: 30%;
+    font-size: 14px;
+    cursor: pointer;
+}
+.btn-remove:hover {
+    background: rgba(0, 0, 0, 1);
+    color: var(--red-dark);
+    transform: scale(1.01);
+}
+
+#reviewFiles div {
+    height: 6em;
+}
+/* Admin panel buttons */
+.btn-admin {
+    color: var(--text) !important;
+    transition: 0.3s;
+}
+.btn-admin:hover {
+    background-color: var(--overlay-bg);
+}
+.btn-admin.active {
+    background-color: var(--green-dark) !important;
+    border-color: transparent !important;
+}
+
+.error-display {
+    border: none !important;
+    background: transparent !important;
+    margin-bottom: 1rem;
+}
+
+.form-check-input:checked {
+    background-color: var(--green);
+    border-color: var(--green);
+}
