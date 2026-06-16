@@ -1,0 +1,76 @@
+{{> partials/header}}
+
+<main class="container my-5 flex-grow-1">
+    <div class="row g-5">
+        
+        <div class="col-lg-8">
+            <p class="fw-bold border-bottom pb-2">Your Cart</p>
+
+            {{#cartCourses}}
+            <div class="row py-3 border-bottom align-items-start">
+                <div class="col-md-3 col-4">
+                    <img src="/courses/{{id}}/image" class="img-fluid rounded border shadow-sm" alt="{{title}}">
+                </div>
+                <div class="col-md-6 col-5">
+                    <h6 class="fw-bold mb-1">{{title}}</h6>
+                    <p class="small text-muted mb-1">By RayoKross Team</p>
+
+                    
+                    <div class="d-flex gap-3">
+                        <form action="/cart/remove" method="POST" class="m-0">
+                            <input type="hidden" name="_csrf" value="{{token}}"/>
+                            <input type="hidden" name="courseId" value="{{id}}"/>
+                            <button type="submit" class="btn btn-link text-purple small text-decoration-none fw-bold p-0">Remove</button>
+                        </form>
+                    </div>
+                </div>
+                <div class="col-md-3 col-3 text-end">
+                    <div class="text-purple fw-bold fs-5">
+                        {{#isFree}}Free{{/isFree}}
+                        {{^isFree}}{{price}}€{{/isFree}}
+                        <i class="bi bi-tag-fill small"></i>
+                    </div>
+                </div>
+            </div>
+            {{/cartCourses}}
+
+            {{^cartCourses}}
+            <div class="py-5 text-center text-muted">
+                <i class="bi bi-cart-x display-1 mb-3"></i>
+                <h5>Your cart is empty.</h5>
+                <p>Keep shopping to find a course!</p>
+                <a href="/courses" class="btn btn-purple mt-3">Explore Courses</a>
+            </div>
+            {{/cartCourses}}
+            
+        </div>
+
+        {{^isEmpty}}
+        <div class="col-lg-4">
+            <div class="sticky-top" style="top: 80px;"> 
+                <article class="card shadow-sm p-2 mb-4"> 
+                    <div class="card-body">
+                        <div class="text-muted fw-bold small">Total:</div>
+                        <div class="display-6 fw-bold mb-0">{{totalPrice}}€</div> 
+                        <p class="small text-muted">IVA included</p>
+                        
+                        <form action="/cart/checkout" method="POST">
+                            <input type="hidden" name="_csrf" value="{{token}}"/>
+                            <button type="submit" class="btn btn-purple w-100 py-2 fw-bold d-flex justify-content-center align-items-center gap-2 shadow-sm mb-3">
+                                <span style="font-size: 0.95rem;">Proceed to Checkout</span>
+                                <i class="bi bi-bag-check-fill" style="font-size: 1.1rem;"></i>
+                            </button>
+                        </form>
+                        
+                        <p class="text-center small text-muted mb-0">You won't be charged yet</p>
+                    </div>
+                </article>               
+                
+            </div>
+        </div>
+        {{/isEmpty}}
+
+    </div>
+</main>
+
+{{> partials/footer}}

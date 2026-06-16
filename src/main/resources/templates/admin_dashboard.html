@@ -1,0 +1,157 @@
+{{> partials/header}}
+
+<main class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-11">
+
+            {{#globalError}}
+            <div class="alert alert-danger mb-4 shadow-sm" role="alert">
+                <i class="bi bi-exclamation-triangle-fill me-2"></i> {{globalError}}
+            </div>
+            {{/globalError}}
+
+            <div class="card p-4 shadow-sm border-0 border-start border-4 border-purple mb-5">
+                <h5 class="mb-4 fw-bold text-dark">Create New Course</h5>
+
+                <form action="/admin/courses/new" method="POST" enctype="multipart/form-data">
+                    <input type="hidden" name="_csrf" value="{{token}}" />
+
+                    <div class="row g-3">
+                        <div class="col-md-7">
+                            <label for="title" class="form-label small fw-bold">Course Title</label>
+                            <input type="text" id="title" name="title" class="form-control bg-light"
+                                placeholder="e.g. Master in Cybersecurity" value="{{#title}}{{title}}{{/title}}"
+                                required />
+                        </div>
+
+                        <div class="col-md-3">
+                            <label for="level" class="form-label small fw-bold">Level</label>
+                            <select id="level" name="level" class="form-select bg-light">
+                                <option value="Offensive">Offensive</option>
+                                <option value="Defensive">Defensive</option>
+                                <option value="Foundations">Foundations</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-2">
+                            <label for="price" class="form-label small fw-bold">Price (€)</label>
+                            <input type="number" id="price" name="price" step="0.01" min="0" max="1000"
+                                class="form-control bg-light {{#errorPrice}}is-invalid{{/errorPrice}}"
+                                placeholder="49.99" value="{{#price}}{{price}}{{/price}}" required />
+                            {{#errorPrice}}
+                            <div class="invalid-feedback">{{errorPrice}}</div>
+                            {{/errorPrice}}
+                        </div>
+
+                        <div class="col-md-12 mt-3">
+                            <label for="creatorName" class="form-label small fw-bold">Creator Name</label>
+                            <input type="text" id="creatorName" name="creatorName" class="form-control bg-light"
+                                placeholder="e.g. RayoKross Team" required />
+                        </div>
+
+                        <div class="col-12">
+                            <label for="syllabusFile" class="form-label small fw-bold text-purple">
+                                Course Syllabus (PDF) <i class="bi bi-file-earmark-pdf"></i>
+                            </label>
+                            <input type="file" id="syllabusFile" name="syllabusFile" 
+                                class="form-control border-purple bg-light" 
+                                accept=".pdf,.doc,.docx" required />
+                            <small class="text-muted">This file will be stored on the server disk.</small>
+                        </div>
+
+                        <div class="col-12">
+                            <label for="description" class="form-label small fw-bold">Description</label>
+                            <div id="editor-container" style="height: 200px;" class="bg-light border rounded"></div>
+                            <textarea id="description" name="description" class="d-none">{{#description}}{{description}}{{/description}}</textarea>
+                        </div>
+
+                        <div class="col-12">
+                            <label for="imageFile" class="form-label small fw-bold text-purple">Course Image <i
+                                    class="bi bi-image"></i></label>
+                            <input type="file" id="imageFile" name="imageFile"
+                                class="form-control border-purple bg-light {{#errorImage}}is-invalid{{/errorImage}}"
+                                accept="image/*" required />
+                            {{#errorImage}}
+                            <div class="invalid-feedback">{{errorImage}}</div>
+                            {{/errorImage}}
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+                        <button type="submit" class="btn btn-purple px-5">
+                            Publish Course
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-white py-3 border-0 d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0 fw-bold">Course Inventory</h5>
+                    <a href="/admin/users" class="btn btn-outline-dark">
+                        <i class="bi bi-people-fill me-2"></i> Manage All Users
+                    </a>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th class="ps-4">Course Info</th>
+                                <th>Level</th>
+                                <th>Price</th>
+                                <th class="text-end pe-4">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {{#courses}}
+                            <tr>
+                                <td class="ps-4">
+                                    <div class="fw-bold text-dark">{{title}}</div>
+                                    <div class="text-muted small">
+                                        <i class="bi bi-people me-1"></i> {{studentCount}} Students enrolled
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="badge {{levelBadgeClass}}">{{level}}</span>
+                                </td>
+                                <td>
+                                    {{#isFree}}Free{{/isFree}}{{^isFree}}{{price}}€{{/isFree}}
+                                </td>
+                                <td class="text-end pe-4">
+
+                                    <a href="/admin/courses/{{id}}/users" class="btn btn-sm btn-purple me-1">
+                                        <i class="bi bi-people-fill"></i> Students
+                                    </a>
+
+                                    <a href="/admin/courses/{{id}}/edit" class="btn btn-sm btn-outline-primary me-1">
+                                        <i class="bi bi-pencil"></i>
+                                    </a>
+
+                                    <form action="/admin/courses/delete/{{id}}" method="POST" class="d-inline">
+                                        <input type="hidden" name="_csrf" value="{{token}}" />
+                                        <button type="submit" class="btn btn-sm btn-outline-danger"
+                                            onclick="return confirm('Are you sure you want to delete this course?');">
+                                            <i class="bi bi-trash"></i>
+                                        </button>
+                                    </form>
+
+                                </td>
+                            </tr>
+                            {{/courses}}
+
+                            {{^courses}}
+                            <tr>
+                                <td colspan="4" class="text-center py-4 text-muted">
+                                    No courses found in the inventory.
+                                </td>
+                            </tr>
+                            {{/courses}}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+{{> partials/footer}}
